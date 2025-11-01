@@ -1,0 +1,506 @@
+<html>
+ 
+<!-- Mirrored from www.iungo.org/index.html%3Fiungo=431.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:20:44 GMT -->
+<head>
+<base #href="" />
+
+ 
+ 
+ 
+ 
+ <meta http-equiv="Pragma" content="no-cache">
+ <meta http-equiv="Expires" content="-1">
+ <meta http-equiv="content-type" content="text/html;charset=ISO-8859-1">
+ <title>iungo - Step 5</title>
+ <link rel="stylesheet" type="text/css" media="screen" href="iungo/css/iungo.css" />
+</head>
+<body onload="focus();">
+<table cellspacing="0" cellpadding="0" border="0" width="100%" height="90%">
+<tr bgcolor="#FF0000">
+ <td colspan="2" style="border-bottom: 1px solid #473D35;">
+  <table width="100%" cellspacing="0" cellpadding="0">
+<tr>
+ <td align="left"><a href="tutorial/431/index.html_iungo%3dcontent%26uid%3d1352050295532.html"><img src="iungo/images/logo.gif" border="0" title="iungo.org" alt="iungo.org" /></a></td>
+ <td align="right"><form action="http://www.iungo.org/development/index.html%3Fiungo=content&amp;uid=1352050305277.html" method="post">
+ <input type="hidden" name="uid" value="1352050295532" />
+ <input type="hidden" name="iungo" value="431" />
+   <input type="hidden" name="iungoMode" value="edit" />
+  <input type="submit" value="Edit" />
+  </form>
+</td>
+  <td>&nbsp;</td>
+</tr>
+</table>
+
+ </td>
+</tr>
+<tr height="95%">
+   <td valign="top" width="75%" style="border-right: 1px solid #473D35;">
+   <table cellspacing="4" cellpadding="4" width="100%">
+<tr>
+ <td width="100%">
+   <a href="development/index.html_iungo%3dcontent%26uid%3d1352050305277.html">
+  iungo.org
+ </a>
+ &raquo; <a href="index.html_iungo%3dtutorial.html">
+  Tutorial
+ </a>
+ &raquo; <a href="faq/index.html_iungo%3d431.html">
+  Step 5
+ </a>
+ 
+ </td>
+</tr>
+<tr>
+ <td width="100%">
+     
+ <h1>Step 5</h1>
+
+   <p><b>Customize language, colors and layout of the iungo-desktop</b></p>
+ 
+ 
+   <p><ul>
+   <li>
+    <p>The iungo-desktop can easily be customized by changing central
+    properties in the Zope-Management-Interface (ZMI). Please use the
+    Properties-Tab of the iungo-Folder in the ZMI or simply call <a
+    href="http://localhost:8080/iungo/manage_propertiesForm">http://localhost:8080/iungo/manage_propertiesForm</a>.</p>
+   </li>
+  </ul>
+
+  <p align="center"><img src="tutorial/431/index.html" /><br />
+  </p>
+
+  <ul>
+   <li>Most of the properties should be self-explaining (just change them and
+   see what happens). Sometimes (esp. for changing the language) you'll need
+   to close / reopen your browser to make changes really work, because iungo
+   stores some properties in the user-session.<br />
+   </li>
+
+   <li><b>iungoLanguage:</b> Up to now there are two translations for the
+   iungo-Desktop. German (de) and English (en). If you want to create your own
+   version (please share it with me!), you need to enter
+   <i>/iungo/iungo/translations</i> in the ZMI and copy/paste and change an
+   already existing translation. Its really easy to do. After you've done the
+   changes and changed the iungoLanguage you'll need to close / reopen the
+   browser, because iungo stores translations for the desktop in the
+   user-session for speed-up.</li>
+
+   <li><b>iungo*Color:</b> Just try and see what happens. It's easy to guess,
+   too...;)<br />
+   </li>
+
+   <li><b>iungoCharset:</b> If you'll need another character-encoding for your
+   site, you can change this here. <i>PLEASE NOTE:</i> You should change the
+   character-encoding before you'll create the first content, afterwards
+   you'll need encoding-migration scripts to make things work properly.</li>
+
+   <li><b>iungoRootId:</b> This is the id of the iungo-repository where all
+   content should be stored. This needs only changes if you don't use a
+   Virtual-Hosting-Environment to hide the Id of the root-folder.<br />
+   </li>
+
+   <li><b>iungoPageLayout:</b> If you want to display the navigation at the
+   left-side, simply change the value to something else. Currently only
+   default = navigation-tree at the right is supported. This may change in
+   future releases.</li>
+
+   <li><b>iungoPageLogo:</b> If you want to replace the nice iungo-Logo in the
+   upper-left with something of your own, please enter the URL to the image
+   here.</li>
+
+   <li><b>iungoExternalEditor:</b> Uncheck this if you don't want to see or
+   use the button "External Edit".</li>
+
+   <li><b>iungoDirectoryListing:</b> Uncheck if you don't want the default
+   directory-listing below each page when using the iungoDesktop.</li>
+
+   <li><b>iungoContentHistory:</b> Uncheck if you don't want show the
+   selection for historical document revisions.</li>
+  </ul></p>
+ 
+   
+ 
+
+   </td>
+</tr>
+</table>
+  </td>
+  <td valign="top" width="25%">
+   <table cellspacing="4" cellpadding="4" width="100%">
+<tr>
+ <td>
+  <div class="quickSearchBox">
+   <form action="http://www.iungo.org/faq/index.html%3Fiungo=431.html" method="POST">
+ 
+ <p><input class="search" type="text" name="iungoSearch" value="" /></p>
+ <p><input type="submit" value="Search" />
+ <input type="submit" name="resetIungoSearch" value="Reset" /></p>
+
+ 
+</form>
+  </div>
+   
+
+ 
+      
+         
+ 
+ 
+ <a class="navigationLink" href="development/index.html_iungo%3dcontent%26uid%3d1352050305277.html">
+     <b>iungo.org</b>
+   </a>
+
+
+
+   <ul style="margin: 0px; list-style-type: none; margin-left: 0px;">
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="news.html">
+     News
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="features.html">
+     Features
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+      <a href="screenshots_closeNode%3dscreenshots.html"><img src="iungo/images/minus.gif" border="0" alt="-" /></a>
+   
+ <a class="navigationLink" href="screenshots.html">
+     Screenshots
+   </a>
+
+   
+
+   <ul style="margin: 0px; list-style-type: none; margin-left: 8px;">
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/394.html">
+     Wysiwyg-Editor
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/421.html">
+     Create new content-type
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/397.html">
+     Add new content-type
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/398.html">
+     Display new content-type
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/432.html">
+     Customizing
+   </a>
+
+ 
+ </li>
+ 
+   </ul>
+ 
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/index.html_iungo%3ddownload.html">
+     Download &amp; Installation
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+      <a href="tutorial_closeNode%3dtutorial.html"><img src="iungo/images/minus.gif" border="0" alt="-" /></a>
+   
+ <a class="navigationLink" href="index.html_iungo%3dtutorial.html">
+     Tutorial
+   </a>
+
+   
+
+   <ul style="margin: 0px; list-style-type: none; margin-left: 8px;">
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/413.html">
+     Step 1
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/415.html">
+     Step 2
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="index.html_iungo%3d429.html">
+     Step 4
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="faq/index.html_iungo%3d431.html">
+     <span class="highlight">Step 5</span>
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/416.html">
+     Step 3
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/433.html">
+     Step 6
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/434.html">
+     Step 7
+   </a>
+
+ 
+ </li>
+ 
+   </ul>
+ 
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="faq.html">
+     FAQ
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="development/index.html_iungo%3dlicense.html">
+     License
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="credits.html">
+     Credits
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+      <a href="development_closeNode%3ddevelopment.html"><img src="iungo/images/minus.gif" border="0" alt="-" /></a>
+   
+ <a class="navigationLink" href="development.html">
+     Contact &amp; Development
+   </a>
+
+   
+
+   <ul style="margin: 0px; list-style-type: none; margin-left: 8px;">
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="development/bugs.html">
+     Bugs
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="development/todo.html">
+     Todo
+   </a>
+
+ 
+ </li>
+ 
+   </ul>
+ 
+
+ 
+ </li>
+ 
+   </ul>
+ 
+
+ </td>
+</tr>
+</table>
+  </td>
+ </tr>
+</table>
+<br />
+<div align="center">
+ <a href="development/index.html_iungo%3dcontent%26uid%3d1352050305277.html"><small>iungo is Copyright &copy; 2007 by Maik Jablonski</small></a>
+</div>
+</body>
+
+<!-- Mirrored from www.iungo.org/index.html%3Fiungo=431.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:20:45 GMT -->
+</html>

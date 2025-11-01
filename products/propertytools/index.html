@@ -1,0 +1,128 @@
+<html>
+
+<!-- Mirrored from www.iungo.org/products/PropertyTools/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:21:58 GMT -->
+<head>
+<base #href="" />
+
+<style type="text/css">
+<!--
+* {font-family: Arial, Helvetica, Sans-Serif; font-size: 12px; line-height: 140%; color: black;}
+//-->
+</style>
+<title>PropertyTools</title>
+</head>
+<body>
+
+<table width="100%" cellspacing="1" cellpadding="6" style="border:1px solid #000;">
+<tr>
+<td colspan="2" style="background-color: #6699cc; border:1px solid #000;">
+ <h1>PropertyTools</h1>
+ <p><b>Current release:</b></p>
+<ul>
+<li><a href="releases/PropertyTools-2.1.0.tar.gz"><b>PropertyTools-2.1.0.tar.gz</b></a>
+ (Released: 2005/02/27)</li>
+</ul>
+
+<p> <b>Historic releases:</b></p>
+  <ul>
+    <li><a href="releases/PropertyTools-2.0.3.tar.gz">PropertyTools-2.0.3.tar.gz</a></li>
+    <li><a href="releases/PropertyTools-2.0.2.tar.gz">PropertyTools-2.0.2.tar.gz</a></li>
+    <li><a href="releases/PropertyTools-2.0.1.tar.gz">PropertyTools-2.0.1.tar.gz</a></li>
+    <li><a href="releases/PropertyTools-2.0.tar.gz">PropertyTools-2.0.tar.gz</a></li>
+    </ul>
+</td>
+<td align="center" style="background-color: #6699cc; border:1px solid #000;">
+ Bug reports:<br /><b>maik (dot) jablonski (at) gmail (dot) com</b>
+</td>
+</tr>
+<tr>
+<td width="60%" valign="top"><h3>PropertyTools - creating web-databases in a few minutes</h3>
+<p> PropertyTools are generic content objects to build prototypes for
+ database-applications with the Zope-Management-Interface (ZMI) in
+ just a few minutes.</p>
+<p> PropertyTools is intended mainly for use in conjunction with
+ <a href="http://mjablonski.zope.de/AbracadabraObject">AbracadabraObject</a>.
+ If you got the logic and power behind AbracadabraObject, you will love the
+ PropertyTools.</p>
+<p> The main idea behind AbracadabraObject is a simple mechanism to clone
+ pre-configured objects through the Zope-Managemement-Interface (ZMI).
+ With PropertyTools you have specialized objects for building
+ comfortable database-applications with the ZMI in just a few minutes. To
+ get the idea of how to use the PropertyTools & AbracadabraObject,
+ there is a simple demo (FAQ-database) included into this package.
+ Please copy demo.zexp to Zope/import and then import demo.zexp via
+ the ZMI.</p>
+<p> After installing you can add one or more PropertyTools-Objects
+ (PropertyObject, PropertyFolder, PropertyFile) to your
+ AbracadabraObject's "standard_object_folder". The main-view of a
+ PropertyTools-Object is a configurable propertysheet, which you can edit
+ & modify & sort to meet your needs. You can simply reorder your
+ properties with the buttons on the right.</p>
+<p> Additionally you have a "Manage-Tab". There you can set an "object_type"
+ for your PropertyToolsObject. All PropertyToolsObjects with the same
+ object_type can be considered as objects from the same "virtual" class and
+ can be synchronized in their propertysheets.  Additionally the object_type
+ is used as id for a template which can be a DTML-Method or ZPT and is
+ used to render your PropertyToolsObject or to identify different kinds of
+ PropertyObjects in ZCatalogs (index <code>object_type</code> as fieldindex).
+ Still more you can set a default_catalog and lock/unlock the propertysheet
+ of your PropertTools-Object.</p>
+<p> If you need a form-validation before Zope saves the property values
+ to a PropertyTools-Object you can set up a ValidationManager, which is
+ a PythonScript that is always called in manage_changeProperties and
+ manage_editProperties. The ValidationManager is called after the "original"
+ manage_*Properties-methods, so you can simply test the properties
+ of the current context. You need to raise an exception if you want to
+ break and rollback the current transaction in your PythonScript if the
+ validation fails.</p>
+<p> It is also possible to set a traversable path to a WorkflowManager which
+ is simply a PythonScript which is called in the context of the current
+ PropertyToolsObject and should return references to PythonScripts
+ as workflow-actions.</p>
+<p> You can save your changes or synchronize the properties and
+ management-values of all PropertyTools-Objects of the same
+ (meta- and) object_type in this folder and below.</p>
+<h4> <strong>Example for building contact-database:</strong></h4>
+
+<ul>
+<li>Create a folder called contacts.</li>
+<li>Create a "standard_object_folder" in contacts.</li>
+<li>Enter the "standard_object_folder", add a PropertyTools-Object and edit the
+    property-sheet. Add new properties "email", "homepage" and "phone" as
+    string-types.</li>
+<li>Go to the Manage-Tab: Set Object-Type = <code>Contact</code>,
+    Unlock "Extensible Properties".</li>
+<li>Enter your contacts folder.</li>
+<li>Create a Catalog with id=Catalog.</li>
+<li>Add some contacts with the AbracadabraObject.</li>
+<li>With Z-Search-Interface create a search for your contacts and here you
+  are...;-)</li>
+<li>If you like, create a DTMLMethod with id=<code>Contact</code> which renders "email",
+  "homepage" and "phone" for every PropertyContactObject so you can call them
+  via url.</li>
+
+</ul>
+<p> This should give you the main idea behind AbracadabraObject & PropertyTools.</p>
+<p> Maybe it is hard to understand what I meant with the PropertyObject. But I
+ promise you: If you ever wanted to create databases with the ZMI,
+ AbracadabraObject und PropertyTools is what you need...</p>
+<p> Please feel free to contact me: maik.jablonski@uni-bielefeld.de</p>
+</td>
+<td width="20%" valign="top" align="center">&nbsp;</td>
+<td width="20%" valign="top" style="background-color: #e0e0e0; border:1px solid #000;">
+<h3>CHANGES</h3>
+CHANGES<br />
+<br />
+ 2.1.0<br />
+<br />
+        - added validation-framework. Now each PropertyTool-Object can<br />
+          be bound to a ValidationManager (a traversable PythonScript), which<br />
+          can throw exceptions, if you don't like the values submitted by the<br />
+          user.<br />
+</td>
+</tr>
+</table>
+</body>
+
+<!-- Mirrored from www.iungo.org/products/PropertyTools/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:21:58 GMT -->
+</html>

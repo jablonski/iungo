@@ -1,0 +1,485 @@
+<html>
+ 
+<!-- Mirrored from www.iungo.org/faq.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:20:28 GMT -->
+<head>
+<base #href="" />
+
+ 
+ 
+ 
+ 
+ <meta http-equiv="Pragma" content="no-cache">
+ <meta http-equiv="Expires" content="-1">
+ <meta http-equiv="content-type" content="text/html;charset=ISO-8859-1">
+ <title>iungo - FAQ</title>
+ <link rel="stylesheet" type="text/css" media="screen" href="iungo/css/iungo.css" />
+</head>
+<body onload="focus();">
+<table cellspacing="0" cellpadding="0" border="0" width="100%" height="90%">
+<tr bgcolor="#FF0000">
+ <td colspan="2" style="border-bottom: 1px solid #473D35;">
+  <table width="100%" cellspacing="0" cellpadding="0">
+<tr>
+ <td align="left"><a href="faq/index.html_iungo%3dcontent%26uid%3d1352050293594.html"><img src="iungo/images/logo.gif" border="0" title="iungo.org" alt="iungo.org" /></a></td>
+ <td align="right"><form action="http://www.iungo.org/development/index.html%3Fiungo=content&amp;uid=1352050305277.html" method="post">
+ <input type="hidden" name="uid" value="1352050293594" />
+ <input type="hidden" name="iungo" value="faq" />
+   <input type="hidden" name="iungoMode" value="edit" />
+  <input type="submit" value="Edit" />
+  </form>
+</td>
+  <td>&nbsp;</td>
+</tr>
+</table>
+
+ </td>
+</tr>
+<tr height="95%">
+   <td valign="top" width="75%" style="border-right: 1px solid #473D35;">
+   <table cellspacing="4" cellpadding="4" width="100%">
+<tr>
+ <td width="100%">
+   <a href="development/index.html_iungo%3dcontent%26uid%3d1352050305277.html">
+  iungo.org
+ </a>
+ &raquo; <a href="faq.html">
+  FAQ
+ </a>
+ 
+ </td>
+</tr>
+<tr>
+ <td width="100%">
+     
+ <h1>FAQ</h1>
+
+   <p><b>Frequently asked questions. You should really read it...</b></p>
+ 
+ 
+   <p><ul>
+   <li><b>What does iungo mean?</b><br />
+    "iungo" is latin for "connecting something". iungo connects some generic
+   Zope-products (AbracadabraObject, PropertyTools, OrderedObjectManager,
+   Epoz) with only a few lines of code to build up a
+   nice-and-easy-to-use-system. iungo also want to connect people with
+   information.<br />
+   </li>
+
+   <li><b>Why should I use iungo? There are already Plone, Silva, CPS,
+   ...<br />
+   </b> iungo tries to keep simple things simple. Anyone who mastered the
+   basics of Zope should be able to do nice things with iungo which are hard
+   to achieve with more complex frameworks for beginners. iungo tries to ease
+   up the life of users (a simple interface), designers (no constraints in
+   designing layouts) and developers (just vanilla zope).<br />
+   </li>
+
+   <li><b>When should I avoid iungo?<br />
+   </b> iungo doesn't support a complicated role-&amp; rights-system. iungo is
+   designed from the fact, that most websites or intranets are maintained by
+   only a few trusted power-users anyway. If you need different rights within
+   one iungo-repository, you should better go with another framework, but it
+   is still possible, because iungo is built on a central controller which can
+   handle different rights if you want to.</li>
+
+   <li><b>Which skills do I need to run iungo?<br />
+   </b> You only need some basic experience with the Zope-Management-Interface
+   (ZMI) for installation &amp; administration. If you've already worked with
+   the ZMI, you'll get used to iungo in a few minutes.<br />
+   </li>
+
+   <li><b>Which skills are needed to customize iungo?<br />
+   </b> Everyone who has read the <a
+   href="http://www.zope.org/Documentation/Books/ZopeBook/">Zope-Book</a>
+   should be able to build up own systems with iungo. You only need the native
+   API of Zope to make use of iungo-repositories.</li>
+
+   <li><b>Why is iungo distributed as .zexp-File and not as a
+   file-system-based product?<br />
+   </b> iungo connects already existing and well tested frameworks with just a
+   few lines of code. This code can easily be maintained "through the web".
+   iungo also tries to overcome a builtin zope-limitation: A single
+   Zope-Instance can only keep with one version of a product. If you need
+   different versions, you'll need to setup different Zopes. This is a
+   maintainance-nightmare, so iungo provides the possibility to be used in
+   different versions within one Zope-Instance. iungo is therefore very
+   ISP-friendly...;)<br />
+   </li>
+
+   <li><b>How can I change the look of the iungo-desktop?<br />
+   </b> All important properties can be reached via the root-folder of your
+   iungo-instance. <a href="faq/index.html_iungo%3d431.html">Read more...</a></li>
+
+   <li><b>Does iungo support nice URLs?<br />
+   </b> The iungo-desktop links documents and images with a special parameter
+   named <i>"iungo"</i>, so moving a page doesn't destroy any links between
+   pages or images. But you can reach each document via a nice url, too. iungo
+   uses a redirect if it detects the special request-parameter to resolve the
+   correct page to display.&nbsp; This way you have the best of both worlds:
+   You can insert links into your documents which won't break, but you can
+   reach all content via the dynamic built navigation with nice urls.<br />
+   </li>
+
+   <li><b>How can I disable the Copy/Move-Buttons for anomyous
+   users?</b><br />
+    The Copy/Move-buttons are bound to the Zope-permission "Copy or Move". In
+   a default Zope-installation this permission is granted to anomyous users
+   (don't ask me what's the rationale behind this). Enter the ZMI and turn
+   this permission off for Anonymous. Then the buttons will not be displayed
+   until logged in.<br />
+   <br />
+   </li>
+  </ul></p>
+ 
+   
+ 
+
+   </td>
+</tr>
+</table>
+  </td>
+  <td valign="top" width="25%">
+   <table cellspacing="4" cellpadding="4" width="100%">
+<tr>
+ <td>
+  <div class="quickSearchBox">
+   <form action="http://www.iungo.org/faq.html" method="POST">
+ 
+ <p><input class="search" type="text" name="iungoSearch" value="" /></p>
+ <p><input type="submit" value="Search" />
+ <input type="submit" name="resetIungoSearch" value="Reset" /></p>
+
+ 
+</form>
+  </div>
+   
+
+ 
+      
+      
+ 
+ 
+ <a class="navigationLink" href="development/index.html_iungo%3dcontent%26uid%3d1352050305277.html">
+     <b>iungo.org</b>
+   </a>
+
+
+
+   <ul style="margin: 0px; list-style-type: none; margin-left: 0px;">
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="news.html">
+     News
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="features.html">
+     Features
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+      <a href="screenshots_closeNode%3dscreenshots.html"><img src="iungo/images/minus.gif" border="0" alt="-" /></a>
+   
+ <a class="navigationLink" href="screenshots.html">
+     Screenshots
+   </a>
+
+   
+
+   <ul style="margin: 0px; list-style-type: none; margin-left: 8px;">
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/394.html">
+     Wysiwyg-Editor
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/421.html">
+     Create new content-type
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/397.html">
+     Add new content-type
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/398.html">
+     Display new content-type
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="screenshots/432.html">
+     Customizing
+   </a>
+
+ 
+ </li>
+ 
+   </ul>
+ 
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/index.html_iungo%3ddownload.html">
+     Download &amp; Installation
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+      <a href="tutorial_closeNode%3dtutorial.html"><img src="iungo/images/minus.gif" border="0" alt="-" /></a>
+   
+ <a class="navigationLink" href="index.html_iungo%3dtutorial.html">
+     Tutorial
+   </a>
+
+   
+
+   <ul style="margin: 0px; list-style-type: none; margin-left: 8px;">
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/413.html">
+     Step 1
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/415.html">
+     Step 2
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="index.html_iungo%3d429.html">
+     Step 4
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="faq/index.html_iungo%3d431.html">
+     Step 5
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/416.html">
+     Step 3
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/433.html">
+     Step 6
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/434.html">
+     Step 7
+   </a>
+
+ 
+ </li>
+ 
+   </ul>
+ 
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="faq.html">
+     <span class="highlight">FAQ</span>
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="development/index.html_iungo%3dlicense.html">
+     License
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="credits.html">
+     Credits
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+      <a href="development_openNode%3ddevelopment.html"><img src="iungo/images/plus.gif" border="0" alt="+" /></a>
+   
+ <a class="navigationLink" href="development.html">
+     Contact &amp; Development
+   </a>
+
+ 
+ </li>
+ 
+   </ul>
+ 
+
+ </td>
+</tr>
+</table>
+  </td>
+ </tr>
+</table>
+<br />
+<div align="center">
+ <a href="development/index.html_iungo%3dcontent%26uid%3d1352050305277.html"><small>iungo is Copyright &copy; 2007 by Maik Jablonski</small></a>
+</div>
+</body>
+
+<!-- Mirrored from www.iungo.org/faq.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:20:30 GMT -->
+</html>

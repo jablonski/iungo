@@ -1,0 +1,214 @@
+<html>
+
+<!-- Mirrored from www.iungo.org/products/OrderedObjectManager.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:21:22 GMT -->
+<head>
+<base #href="" />
+
+<style type="text/css">
+<!--
+* {font-family: Arial, Helvetica, Sans-Serif; font-size: 12px; line-height: 140%; color: black;}
+//-->
+</style>
+<title>OrderedObjectManager</title>
+</head>
+<body>
+
+<table width="100%" cellspacing="1" cellpadding="6" style="border:1px solid #000;">
+<tr>
+<td colspan="2" style="background-color: #6699cc; border:1px solid #000;">
+ <h1>OrderedObjectManager</h1>
+ <p><b>Current release:</b></p>
+<ul>
+<li><a href="OrderedObjectManager/releases/OrderedObjectManager-1.5.4.tar.gz"><b>OrderedObjectManager-1.5.4.tar.gz</b></a>
+ (Released: 2007/06/22)</li>
+</ul>
+
+<p> <b>Historic releases:</b></p>
+  <ul>
+    <li><a href="OrderedObjectManager/releases/OrderedObjectManager-1.5.3.tar.gz">OrderedObjectManager-1.5.3.tar.gz</a></li>
+    <li><a href="OrderedObjectManager/releases/OrderedObjectManager-1.5.2.tar.gz">OrderedObjectManager-1.5.2.tar.gz</a></li>
+    <li><a href="OrderedObjectManager/releases/OrderedObjectManager-1.5.1.tar.gz">OrderedObjectManager-1.5.1.tar.gz</a></li>
+    <li><a href="OrderedObjectManager/releases/OrderedObjectManager-1.5.0.tar.gz">OrderedObjectManager-1.5.0.tar.gz</a></li>
+    <li><a href="OrderedObjectManager/releases/OrderedObjectManager-1.4.3.tar.gz">OrderedObjectManager-1.4.3.tar.gz</a></li>
+    </ul>
+</td>
+<td align="center" style="background-color: #6699cc; border:1px solid #000;">
+ Bug reports:<br /><b>maik (dot) jablonski (at) gmail (dot) com</b>
+</td>
+</tr>
+<tr>
+<td width="60%" valign="top"><h3>OrderedObjectManager</h3>
+<p> The OrderedObjectManager patches the ObjectManager so that you can determine
+ the order of all ZOPE-objects by hand. Simply "click & move" the objects to
+ the required positions. This is extremly useful if you need special sortings
+ for objects in folders for displaying in navigational elements.</p>
+<p> To install OrderedObjectManager, unpack the product in your
+ ZOPE-Products-Folder and restart ZOPE. After installing you see four
+ additional buttons [at the right and at the bottom of the page] for
+ moving objects around in all folderish objects. If you sort a folder
+ by clicking on one of the sorting keys at the top of the folder
+ (Type, Name, Size, Last Modified), you can "save" this sorting with
+ "Order Objects".</p>
+<p> OrderedObjectManager is prepared to be used with ExternalEditor and
+ AbracadabraObject. OrderedObjectManager patches the
+ OFS/dtml/main.dtml. If you use other products which patches this
+ page, you have to resolve resulting conflicts by combining these
+ changes.</p>
+<p> If you want to integrate OrderedObjectManager into your Plone-Site,
+ create an External Method in your Plone-Site with 
+<ul>
+<li>id = Install</li>
+<li>Module Name = OrderedObjectManager.Install</li>
+<li>Function Name = install</li>
+
+</ul>
+</p>
+<p> save it and then execute it by clicking on <code>Test</code>. Now you can see
+ two additional buttons if you view folder contents in a Plone-Folder,
+ which allow you to determine positions of objects by moving selected
+ objects up and down. Please note: OrderedObjectManager delivers a 
+ slightly patched version folder_contents. You should test 
+ OrderedObjectManager in a clean Plone-Site to see how it works,
+ before you integrate it into your production site.</p>
+<p> The OrderedObjectManager works reliable for me and I can't live without
+ it anymore, but I will give no warranty at all. Don't use this product
+ in production environments before you've tested it properly in a sandbox!!!</p>
+<p> OrderedObjectManager is based on modified / improved codes from the 
+ OrderedFolder by Stephan Richter / copyrighted by iuveno AG.
+ Please read the LICENSE.txt for more information.</p>
+<p> Send all questions & comments regarding OrderedObjectManager to 
+ maik.jablonski@uni-bielefeld.de.</p>
+</td>
+<td width="20%" valign="top" align="center">&nbsp;</td>
+<td width="20%" valign="top" style="background-color: #e0e0e0; border:1px solid #000;">
+<h3>CHANGES</h3>
+OrderedObjectManager<br />
+<br />
+ 1.5.4<br />
+ <br />
+       - some minor fixes in manage_main.dtml to be in line with<br />
+         current Zope 2.10.x releases.<br />
+<br />
+ 1.5.3<br />
+<br />
+       - Reverted change from 1.5.2 in favor of a more flexible approach to<br />
+          customize the main-view in a running Zope:<br />
+<br />
+          It is possible to overwrite the manage_main by creating a<br />
+          DTML-Method with id=manage_main_dtml in Zope-Instance. <br />
+          Same applies for manage_tabs (id=manage_tabs_dtml)<br />
+          to overwrite renderer for tabs.<br />
+<br />
+ 1.5.2<br />
+  <br />
+       - Added a column for meta_type / object_type which is very useful<br />
+         when working with PropertyTools<br />
+<br />
+ 1.5.1<br />
+<br />
+       - Images in manage_main were adressed relatively, which could<br />
+         cause problems in certain VHM-environments. Prepended a BASEPATH1<br />
+         to make the paths absolute.<br />
+<br />
+ 1.5.0<br />
+<br />
+       - added a monkey-patch for the menu on the left side of the ZMI,<br />
+         so all items will be ordered there too. Additionally the<br />
+         error_log will be shown in the left menu.<br />
+<br />
+        - added an additional nowrap around the buttons; thanks<br />
+         to Keisuke URAGO for patch!<br />
+<br />
+ 1.4.3<br />
+<br />
+       - removed folder_contents.pt so OrderedObjectManager can<br />
+          be used with Plone 2.0;<br />
+<br />
+ 1.4.2<br />
+<br />
+       - added nobr-tag around up/down-buttons<br />
+<br />
+       - Cleaned up AbracadabraObjectBox-insertion<br />
+<br />
+ 1.4.1<br />
+<br />
+       - missing icons in folder_contents fixed;<br />
+         shipped an already project-customized folder_contents<br />
+         for Plone, sorry for that...:)<br />
+         upgraded to Plone 1.0.2 template. Thanks to Marian Saeger!<br />
+<br />
+ 1.4.0<br />
+<br />
+       - added Plone-support to OrderedObjectManager.<br />
+         Now you can move your Plone-objects up and down as<br />
+         you like it. No more tweaking with obscured<br />
+         weightings etc.pp. to get order into your navigation..:)<br />
+<br />
+<br />
+ 1.3.1<br />
+<br />
+       - added a manage_redirect-paramter (taken from the REQUEST)<br />
+         to the manage_*_methods, so you can integrate<br />
+         OrderedObjectManager far more easily into your own<br />
+         management_templates (esp. Plone) without adding customized<br />
+         wrappers.<br />
+<br />
+ 1.3.0<br />
+<br />
+       - fixed bug for manage_renameObjects for BTreeFolder2 and<br />
+         other folderish objects.<br />
+<br />
+       - Backported and modified some of the OrderSupport-Code and<br />
+         the much cleaner manage_main.dtml from 2.7 (done by Yuppie<br />
+         and me) to OrderedObjectManager.<br />
+<br />
+ 1.2.4<br />
+<br />
+       - fixed bug so that manage_renameObject will work as expected:<br />
+         no more moves when you rename objects...:-)<br />
+         removed deprecated move_object_to_position;<br />
+<br />
+ 1.2.3<br />
+<br />
+       - fixed security permissions: many thanks to Abel Deuring for<br />
+         working out that anonymous users could move objects and his<br />
+         Patch; some whitespace-cleanups...<br />
+<br />
+ 1.2.2<br />
+<br />
+       - fixed a bug &amp; updated to new version of AbracadabraObject<br />
+<br />
+ 1.2.1<br />
+<br />
+       - fixed a html-error in manage_main;<br />
+         closed a double quote with a single quote<br />
+<br />
+ 1.2<br />
+<br />
+       - upgraded OrderedObjectManager to ExternalEditor 0.6;<br />
+         sorting order is now stored in a session so it won't change<br />
+         when browsing through folders; fixed a bug for the &quot;Order<br />
+         Items&quot;-feature: now all items will be selected<br />
+         automatically.<br />
+<br />
+ 1.1<br />
+<br />
+      - added new feature: manage_orderObjects(). Now you can reorder<br />
+        selected objects in a container by a fixed sorting (Type, Id,<br />
+        Title ...) through the ZMI or scripts<br />
+<br />
+ 1.01<br />
+<br />
+      - minor changes to manage_main.dtml =&gt;<br />
+        disabled AbracadabraObject &amp; ExternalEditor if not installed<br />
+<br />
+ 1.00<br />
+<br />
+      - first public release<br />
+</td>
+</tr>
+</table>
+</body>
+
+<!-- Mirrored from www.iungo.org/products/OrderedObjectManager.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:21:30 GMT -->
+</html>

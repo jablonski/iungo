@@ -1,0 +1,237 @@
+<html>
+
+<!-- Mirrored from www.iungo.org/products/AbracadabraObject.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:21:12 GMT -->
+<head>
+<base #href="" />
+
+<style type="text/css">
+<!--
+* {font-family: Arial, Helvetica, Sans-Serif; font-size: 12px; line-height: 140%; color: black;}
+//-->
+</style>
+<title>AbracadabraObject</title>
+</head>
+<body>
+
+<table width="100%" cellspacing="1" cellpadding="6" style="border:1px solid #000;">
+<tr>
+<td colspan="2" style="background-color: #6699cc; border:1px solid #000;">
+ <h1>AbracadabraObject</h1>
+ <p><b>Current release:</b></p>
+<ul>
+<li><a href="AbracadabraObject/releases/AbracadabraObject-2.0.3.tar.gz"><b>AbracadabraObject-2.0.3.tar.gz</b></a>
+ (Released: 2007/06/22)</li>
+</ul>
+
+<p> <b>Historic releases:</b></p>
+  <ul>
+    <li><a href="AbracadabraObject/releases/AbracadabraObject-2.0.2.tar.gz">AbracadabraObject-2.0.2.tar.gz</a></li>
+    <li><a href="AbracadabraObject/releases/AbracadabraObject-2.0.1.tar.gz">AbracadabraObject-2.0.1.tar.gz</a></li>
+    </ul>
+</td>
+<td align="center" style="background-color: #6699cc; border:1px solid #000;">
+ Bug reports:<br /><b>maik (dot) jablonski (at) gmail (dot) com</b>
+</td>
+</tr>
+<tr>
+<td width="60%" valign="top"><h3>Abracadabra Object - pre-configured objects with only one click</h3>
+<p> The "Abracadabra Object"-Product allows you to add pre-configured ZOPE-objects
+ to your folders through the Zope-Management-Interface with only one click and
+ run scripts on them. This is extremely useful if you use the
+ Zope-Management-Interface as a content-management-system or to build a graphical
+ user interface (GUI) for developing / prototyping database applications with
+ Zope. <strong>Please note</strong>: Download and install the
+ <a href="http://mjablonski.zope.de/PropertyTools">PropertyTools</a>.
+ AbracadabraObject & PropertyTools allow you to develop
+ comfortable database applications in just a few minutes.</p>
+<p> <strong>For example:</strong> You can set up a default DTML Document with your own default
+ text and additional properties. Or you can set up a default Folder with
+ properties and several objects already in it. Or you can create a simple
+ FAQ-Object: Create a PropertyObject with additional properties as question,
+ answer and so on. Then add a little script, which adds the date of creation in
+ a property of the FAQ-object. If you now add a new FAQ-Object through the
+ Abracadabra Object, you get a already configured document with additional
+ properties and a correct datestamp.</p>
+<p> In short terms: When you add an Abracadabra Object from your 'Select object'-
+ list, you can select one of your default objects from a list and it will
+ be copied with a given id and title into your current folder automagically.
+ After the cloning you can run a PythonScript on your fresh cloned object. This
+ is useful if you want to catalog, cache, mail etc. objects or store computed
+ properties [e.g. dates] after the creation of an object.</p>
+<p> AbracadabraObject even generates auto_ids in different flavors for your objects
+ if you want to.</p>
+<h4> How does Abracadabra Object work?</h4>
+<p>  Abracadabra Object works with all cloneable ZOPE-objects. Abracadabra Object
+  searches for a folder with the id <code>standard_object_folder</code>. <strong>Please note:</strong>
+  If Abracadabra Object can't find such a folder in your current folder, it
+  goes up one level and so on, until it finds one. This is ZOPE's acquisition
+  feature and can be used to create different <code>standard_object_folder</code> for
+  different parts of your workspace. All objects in the
+  <code>standard_object_folder</code> for which the user has the "Add"-permission will be
+  listed in the select box of the Abracadabra Object. If you want to generate
+  the AbracadabraObject-list dependent on different contexts, you can do this by
+  creating a standard_object_list-object. This can be a PythonScript or a
+  folder-property which simply returns the id's of the standard_object_folder-items
+  you want to be shown in the AbracadabraSelectBox.</p>
+<p>  Enter the id and title of the new object to add... and that's it!!!
+  Abracadabra Object simply clones the selected object from the
+  <code>standard_object_folder</code> with the new id and title.</p>
+
+<ul>
+<li>If your <code>standard_object_folder</code> has a property <code>auto_id</code> as <strong>string-type</strong>,
+  AbracadabraObject tries to generate an auto_id with the auto_id-property as a
+  python-format-string. For example: If your auto_id-property is
+  <code>document-%04d.html</code>, AbracadabraObject will generate id's like
+  <code>document-0001.html</code>, <code>documet-0002.html</code> and so on. If you have a <code>%s</code> in
+  your format-string, AbracadabraObject tries to cook an id out of the title of
+  the object.</li>
+<li>If your <code>standard_object_folder</code> has a property <code>auto_id</code> as <strong>list-type</strong>,
+  AbracadabraObject looks up the format-string in the auto_id-list. Therefore
+  you must seperate the object_id and the format-string with a colon for every
+  object in your <code>standard_object_folder</code>. For example: If you have a FAQ-Object
+  and a FAQ-Folder in your <code>standard_object_folder</code>, add a property <code>auto_id</code> as
+  list and edit it as follows. All your FAQ_Objects get an id cooked out of the
+  title and all your FAQ_Folders get an numeric id:
+<pre>
+    FAQ_Object:%s.html
+    FAQ_Folder:%02d
+</pre>
+</li>
+<li>If your <code>standard_object_folder</code> has a property <code>auto_id</code> as <strong>int-type</strong>,
+  AbracadbraObject creates unique ids for all your AbracadabraObjects which
+  will be cloned out of your <code>standard_object_folder</code>.</li>
+<li>If nothing of the above matches, but an auto_id-property is present, an id
+  will be generated out of the current timestamp.</li>
+
+</ul>
+<p>  If you want to hide some objects from being listed in the AbracadabraObjectBox,
+  you can also set a lines-property with name=ignore_ids and enter all object-ids
+  you don't want to be shown. This is mainly useful if you want to place a
+  ZCatalog into the standard_object_folder to prevent cataloging your
+  Abracadabra-Objects into your site-catalog.</p>
+<p>  After having cloned the specified object, Abracadabra Object looks for a
+  method/script in the <code>standard_object_folder</code> which has the same id plus a
+  underscore (<code>id_</code>) of the cloned object. <strong>For example:</strong> Imagine you have a
+  FAQ-Object with the id <code>faq</code> in your <code>standard_object_folder</code>. If you want to
+  send an email or add a datestamp as a property when a new faq-object is
+  created, simply add a PythonScript with the id <code>faq_</code> to the
+  <code>standard_object_folder</code> which handles the logic. All objects in the
+  <code>standard_object_folder</code> which end on an underscore will not be listed
+  in the select box of the Abracadabra Object.</p>
+<p>  Let's go... Create a folder with the id <code>standard_object_folder</code>, populate it
+  with some pre-configured objects, go to your workspace and enter the magic of
+  Abracadabra Objects...</p>
+<p>  If you want to create AbracadabraObjects through scripts, you can use the
+  global method manage_addAObject(id, object_id, title=''). Simply call it from
+  a PythonScript with context.manage_addAObject(<code>test</code>,<code>faq</code>) to create a
+  faq-object with id=<code>test</code>. Set id=None to use the auto_id-feature (see above).</p>
+<p> Is there a patch for the Zope-Management-Interface for still more comfort with
+ Abracadbra Object?<p>  Abracadabra Object patches the Zope-Management-Interface (ZMI), so you can add
+  Abracadabra Objects really fast through a special Abracadabra-Object-Widget.
+  You should try this feature with a "clean" Zope to get the look&feel of this
+  cool feature (means: try it with a fresh Zope with no additional products
+  installed).</p>
+<p>  <strong>Please note:</strong> Several products (e.g. ExternalEditor, QuickLinks),
+  try to patch the ZMI. If you have problems with one of them, try to
+  mix the different '(manage)-main.dtml'-files in order to get correct
+  results. Adding a AbracadabraObject-Box to your customized main-template
+  is very simple. See dtml/main.dtml on how to do this properly. The
+  product in alphabetical last position will win the Monkey-Patch-Race,
+  so AbracadabraObject is kind of handicaped by default in this race.</p>
+<p>  If you want to give users only the view of the Abracadbra-Object-box [and not
+  the regular "Select-Type-to-Add-Box"], click off the right "Abracadabra
+  Object: Show StandardSelectBox".</p>
+</p>
+<p> Please send all bugs or feature-requests regarding AbracadabraObject to
+ maik.jablonski@uni-bielefeld.de.</p>
+</td>
+<td width="20%" valign="top" align="center">&nbsp;</td>
+<td width="20%" valign="top" style="background-color: #e0e0e0; border:1px solid #000;">
+<h3>CHANGES</h3>
+Changes<br />
+<br />
+ 2.0.3:<br />
+ <br />
+    - Some fixes to monkey-patched 'main.dtml' to be in line<br />
+      with latest Zope-versions.<br />
+<br />
+ 2.0.2:<br />
+<br />
+    - Language cleanups. Thanks to Tom Snell!<br />
+<br />
+    - fixed bug: auto_id as list were broken for current Zopes (&gt;=2.6.4),<br />
+      because line-properties changed from lists to tuples...<br />
+<br />
+    - added coding to CharacterMapping.py; Thanks to Yannick Dirou!<br />
+<br />
+ 2.0.1:<br />
+<br />
+    - Updated patch for main.dtml to Zope 2.7.<br />
+<br />
+ 2.0.0:<br />
+<br />
+    - New features<br />
+<br />
+      Added manage_addAObject(...) as global wrapper for<br />
+      manage_addProduct['AbracadabraObject].manage_addAbracadabraObject(...).<br />
+      Hope this will make it easier to create AbracadabraObjects<br />
+      through scripts... for me it does.<br />
+<br />
+      All ids given to AbracadabraObject will be transformed<br />
+      into valid Zope-Ids (independent of auto_id-feature).<br />
+      Now you can even trust your Windows-Special-Characters-Must-<br />
+      -Work-Here-Too-Users...:)<br />
+<br />
+      You can now specify the auto_id when calling the factory<br />
+      through scripts.<br />
+<br />
+      If you set a lines-property with name=ignore_ids, you can hide<br />
+      objects from being listed in the AbracadabraObjectBox. Mainly<br />
+      useful if you want to place a ZCatalog into the standard_object_folder<br />
+      to catch cataloging your Abracadabra-Objects into your<br />
+      application-catalog.<br />
+<br />
+    - Policy changes<br />
+<br />
+      You cannot execute single scripts (ending<br />
+      on underscore) with no corresponding AbracadabraObject<br />
+      due to security reasons anymore.<br />
+<br />
+      You can only call PythonScripts as post-processors on objects<br />
+      due to security reasons. Please call your DTML-Methods etc.<br />
+      through a PythonScript.<br />
+<br />
+    - UI changes<br />
+<br />
+      Removed &quot;Add and Edit&quot; and &quot;Add and Edit Properties&quot;-Buttons<br />
+      to keep the widget smaller.<br />
+<br />
+      Moved descriptions (id, title) into input-boxes to make<br />
+      the widget smaller.<br />
+<br />
+      Made the first entry in select-list selected by default, so<br />
+      IE-Users should have the same look&amp;feel as Mozilla-Users.<br />
+<br />
+    - Bug fixes<br />
+<br />
+      Made some fixes for catching errors for empty<br />
+      standard_object_folder or empty object_id.<br />
+<br />
+      Fixed acquisition bug for script-execution.<br />
+<br />
+    - Things removed<br />
+<br />
+      Removed ZZZMonkeyPatch. AbracadabraObject patches now<br />
+      the manage_main directly with a slightly modified<br />
+      Zope 2.6.2-template (only two minor changes).<br />
+<br />
+      Removed demo.zexp. It was a little bit outdated because<br />
+      it didn't used PropertyObject/Folder to show the real<br />
+      power of AbracadabraObject.<br />
+</td>
+</tr>
+</table>
+</body>
+
+<!-- Mirrored from www.iungo.org/products/AbracadabraObject.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:21:15 GMT -->
+</html>

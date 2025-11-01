@@ -1,0 +1,136 @@
+<html>
+
+<!-- Mirrored from www.iungo.org/products/HTMLDocument/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:22:23 GMT -->
+<head>
+<base #href="" />
+
+<style type="text/css">
+<!--
+* {font-family: Arial, Helvetica, Sans-Serif; font-size: 12px; line-height: 140%; color: black;}
+//-->
+</style>
+<title>HTMLDocument</title>
+</head>
+<body>
+
+<table width="100%" cellspacing="1" cellpadding="6" style="border:1px solid #000;">
+<tr>
+<td colspan="2" style="background-color: #6699cc; border:1px solid #000;">
+ <h1>HTMLDocument</h1>
+ <p><b>Current release:</b></p>
+<ul>
+<li><a href="releases/HTMLDocument-1.0.3.tar.gz"><b>HTMLDocument-1.0.3.tar.gz</b></a>
+ (Released: 2005/06/29)</li>
+</ul>
+
+<p> <b>Historic releases:</b></p>
+  <ul>
+    <li><a href="releases/HTMLDocument-1.0.2.tar.gz">HTMLDocument-1.0.2.tar.gz</a></li>
+    <li><a href="releases/HTMLDocument-1.0.1.tar.gz">HTMLDocument-1.0.1.tar.gz</a></li>
+    <li><a href="releases/HTMLDocument-1.0.tar.gz">HTMLDocument-1.0.tar.gz</a></li>
+    </ul>
+</td>
+<td align="center" style="background-color: #6699cc; border:1px solid #000;">
+ Bug reports:<br /><b>maik (dot) jablonski (at) gmail (dot) com</b>
+</td>
+</tr>
+<tr>
+<td width="60%" valign="top"><h3>HTML Document - use the ZMI as CMS</h3>
+<p> [ <a href="screen.jpg">Screenshot</a> ]</p>
+<p> The Zope Management Interface (ZMI) is a very powerful
+ Content-Management-System, believe it or not. Compared with other
+ CMS-solutions, the ZMI is rock-stable, easy to use and very fast!
+ I love it!</p>
+<p> But something is missing: A simple HTML Document which allows
+ editing HTML-content without any background in DTML or ZPT,
+ so you can click on "View" and see the HTML-content rendered in
+ your page-layout. Additionally HTML Document supports WYSIWYG-editing
+ with <a href="http://mjablonski.zope.de/Epoz">Epoz</a> out of the box, which is
+ one of the most lacking features for average users to edit content.</p>
+<p> HTML Document takes the body of the stored HTML-content and renders it
+ automagically with a template, so you'll can define your 
+ page-layout in DTML / ZPT and publish your HTML-content with
+ these templates, without mixing any template-code into your content.</p>
+<p> Usually HTML Document tries to acquire the famous <code>standard_html_header</code> & 
+ <code>standard_html_footer</code> and renders its own content in between. If
+ a single template (DTML or ZPT) called <code>standard_html_template</code> can
+ be acquired, HTML Document uses this template to render its content. 
+ A simple <code>standard_html_template</code> written in ZPT looks like the following:
+<pre>
+  &lt;html&gt;
+   &lt;head&gt;&lt;title tal:content="here/title"&gt;The title&lt;/title&gt;&lt;/head&gt;
+   &lt;body&gt;
+    &lt;h1 tal:content="here/title"&gt;Title&lt;/title&gt;
+    &lt;span tal:replace="structure here"&gt;Content of HTML Document&lt;/span&gt;
+    &lt;hr /&gt;
+   &lt;/body&gt;
+  &lt;/html&gt;
+</pre>
+</p>
+<p> The same <code>standard_html_template</code> written in DTML would like like:
+<pre>
+  &lt;html&gt;
+   &lt;head&gt;&lt;title&gt;&lt;dtml-var title&gt;&lt;/title&gt;&lt;/head&gt;
+   &lt;body&gt;
+    &lt;h1&gt;&lt;dtml-var title&gt;&lt;/h1&gt;
+    &lt;dtml-var "_.this()"&gt;
+    &lt;hr /&gt;
+   &lt;/body&gt;
+  &lt;/html&gt;
+</pre>
+</p>
+<p> If you want to get the "html as it is" stored in the HTML Document (without
+ rendering the header / footer or standard_template), add an acquireable
+ boolean property with name=<code>htmlasis</code> and set it on. Then HTML Documents
+ will deliver the content as it is with all html-headers.</p>
+<p> If you create a HTML Document, a standard text is used as initial content.
+ If you want to overwrite this standard text, simply create a HTML Document
+ in the root of your Zope with id=<code>standard_html_document</code> and enter your
+ default content into it. From now on all newly added HTML Documents will
+ use this content.</p>
+<p> Please note: HTML Document changes the PUT_Factory, so all HTML-content
+ uploaded via FTP / Webdav is stored as a HTML Document and not as a
+ DTML Document. This should be useful in most cases...</p>
+<p> HTML Document was designed to be as stable as possible regarding 
+ Zope-upgrades (I use it for several years now). As long as Zope 2
+ supports the DTML Document (which is the parent class for HTML Document),
+ HTML Document should work in Zope without any problems. I'll promise...:)</p>
+<p> Please send questions or problems regarding HTML Document to:
+ maik.jablonski@uni-bielefeld.de</p>
+</td>
+<td width="20%" valign="top" align="center">&nbsp;</td>
+<td width="20%" valign="top" style="background-color: #e0e0e0; border:1px solid #000;">
+<h3>CHANGES</h3>
+HTMLDocument - Changes<br />
+<br />
+ Version 1.0.3 (2005/06/25)<br />
+<br />
+  - added a getBody-method for extracting the body by scripts or templates<br />
+    on your demand.<br />
+<br />
+<br />
+ Version 1.0.2 (2005/02/28)<br />
+<br />
+  - moved security-declarations for document_src and PrincipiaSearchSource<br />
+    to 'View'-permission.<br />
+<br />
+<br />
+ Version 1.0.1 (2005/01/23)<br />
+<br />
+  - fixed bug: HTMLDocument did show only a rendered page when a user<br />
+    without a manager-role tried to edit a HTMLDocument in ZMI. Added<br />
+    missing security-stuff and a new permission (&quot;Change HTML Documents&quot;).<br />
+<br />
+  - whitespace-cleanup<br />
+<br />
+<br />
+ Version 1.0<br />
+<br />
+  - released to the public<br />
+</td>
+</tr>
+</table>
+</body>
+
+<!-- Mirrored from www.iungo.org/products/HTMLDocument/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:22:29 GMT -->
+</html>

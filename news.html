@@ -1,0 +1,368 @@
+<html>
+ 
+<!-- Mirrored from www.iungo.org/news.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:20:01 GMT -->
+<head>
+<base #href="" />
+
+ 
+ 
+ 
+ 
+ <meta http-equiv="Pragma" content="no-cache">
+ <meta http-equiv="Expires" content="-1">
+ <meta http-equiv="content-type" content="text/html;charset=ISO-8859-1">
+ <title>iungo - News</title>
+ <link rel="stylesheet" type="text/css" media="screen" href="iungo/css/iungo.css" />
+</head>
+<body onload="focus();">
+<table cellspacing="0" cellpadding="0" border="0" width="100%" height="90%">
+<tr bgcolor="#FF0000">
+ <td colspan="2" style="border-bottom: 1px solid #473D35;">
+  <table width="100%" cellspacing="0" cellpadding="0">
+<tr>
+ <td align="left"><a href="news/index.html_iungo%3dcontent%26uid%3d1352050292807.html"><img src="iungo/images/logo.gif" border="0" title="iungo.org" alt="iungo.org" /></a></td>
+ <td align="right"><form action="http://www.iungo.org/development/index.html%3Fiungo=content&amp;uid=1352050305277.html" method="post">
+ <input type="hidden" name="uid" value="1352050292807" />
+ <input type="hidden" name="iungo" value="news" />
+   <input type="hidden" name="iungoMode" value="edit" />
+  <input type="submit" value="Edit" />
+  </form>
+</td>
+  <td>&nbsp;</td>
+</tr>
+</table>
+
+ </td>
+</tr>
+<tr height="95%">
+   <td valign="top" width="75%" style="border-right: 1px solid #473D35;">
+   <table cellspacing="4" cellpadding="4" width="100%">
+<tr>
+ <td width="100%">
+   <a href="development/index.html_iungo%3dcontent%26uid%3d1352050305277.html">
+  iungo.org
+ </a>
+ &raquo; <a href="news.html">
+  News
+ </a>
+ 
+ </td>
+</tr>
+<tr>
+ <td width="100%">
+     
+ <h1>News</h1>
+
+   <p><b>What's up in the iungo-universe...</b></p>
+ 
+ 
+   <p><p><u><b>Juni 2007</b></u></p>
+
+  <ul>
+   <li>New releases of dependencies for iungo (AbracadabraObject &amp;
+   OrderedObjectManager). No need to update anything.<br />
+   </li>
+  </ul>
+
+  <p><u><b>April 2007</b></u></p>
+
+  <ul>
+   <li>Server was migrated to Zope 2.10. Therefore you'll need Zope 2.10.x (or
+   better) to import iungo.zexp.<br />
+   </li>
+  </ul>
+
+  <p><u><b>January 2007</b></u></p>
+
+  <ul>
+   <li>Added a simple default content for a iungoPage. Epoz &amp; IE 7 don't
+   want to play nicely (no cursor visible) if there's no content in the
+   wysiwyg-area. Just a workaround, but it works.</li>
+  </ul>
+
+  <p><u><b>January 2006<br />
+  </b></u></p>
+
+  <ul>
+   <li>iungo now supports nice urls in the default install. Please see the
+   central index_html for required changes.<br />
+   </li>
+
+   <li>Added new root-property <b><i>iungoContentHistory</i></b>: uncheck if
+   you don't want to show the selection for historical revisions of your
+   documents.</li>
+
+   <li>Added new root-property <b><i>iungoDirectoryListing</i></b>: uncheck if
+   you don't the default directory-listing below each iungoPage when using the
+   iungoDesktop.</li>
+
+   <li>Added new root-property <b><i>iungoExternalEditor</i></b>: uncheck if
+   you don't want to show the "External Edit"-Button to your users.<br />
+   </li>
+
+   <li>Fixed bug: Search was broken for Anonymous.<br />
+   </li>
+
+   <li>Moved the call to contentDownload from pageTemplate to central
+   index_html, so it's easier to reuse index_html for embedding images etc.
+   into customized layouts. Thanks to Simon Pamies from banality.de pointing
+   me to this problem.<br />
+   </li>
+  </ul>
+
+  <p><u><b>November 2005<br />
+  </b></u></p>
+
+  <ul>
+   <li>The "Create"-select-box now offers the first item per default, so its
+   easier to create a iungoPage with only one click.<br />
+   </li>
+
+   <li>The default-workflow acts now as expected for the iungoDesktop itself.
+   You can now hide objects in navigations for anonymous users. Set all
+   visible workflow-states in the iungoRoot-Property 'iungoVisibleStates'
+   (defaults to 'published', add 'hidden' if you want the old behavior).
+   Thanks to Ria Marinussen for pointing me to the problem.<br />
+   </li>
+  </ul>
+
+  <p><u><b>September 2005<br />
+  </b></u></p>
+
+  <ul>
+   <li>Please note: Zope 2.8.1 is broken regarding importing .zexp-Files. So
+   using iungo with Zope 2.8.1 is impossible. The <a
+   href="http://svn.zope.org/Zope/branches/Zope-2_8-branch/doc/CHANGES.txt?rev=38487&amp;view=markup">
+   bug is fixed in Zope-Core</a> (see entry for "Catalog.clear()"), wait for
+   2.8.2 or use a SVN-checkout.<br />
+   </li>
+
+   <li>Added a new property to the iungo-Root-Folder: iungoHeaderColor. You
+   can now set the color of the header indedendently of the highlight-color.
+   Changed the container for iungo from a normal folder to a PropertyFolder,
+   because it is easier to manage properties with such a beast...;)<br />
+   </li>
+
+   <li>Fixed some minor HTML-entity-encoding issues. This is useful if you
+   want to use another page-encoding than ISO-8859-1.<br />
+   </li>
+  </ul>
+
+  <p><u><b>August 2005</b></u></p>
+
+  <ul>
+   <li>Fixed a little rendering bug for customized content-types: entries in
+   the "View"-mode were not in a fixed position on the screen. This can be
+   distracting when you are viewing a lot of entries after each other. Added
+   appropriate width to contentView. Thanks to Ria Marinussen!</li>
+
+   <li>Finished translating the iungo-website into english. If you have
+   annotations or corrections to the translation (yes, I'm not a native
+   speaker), please mail me. Thanks!<br />
+   </li>
+
+   <li><a
+   href="http://mail.zope.org/pipermail/zope/2005-August/161152.html">Announced
+   iungo to the world-wild-world at zope@zope.org</a>...let's see, if this
+   choice was wise...:)<br />
+   </li>
+
+   <li>iungo was mentioned on <a
+   href="http://www.zopezen.org/Members/andy/news_item.2005-08-22.5241878477">zopezen.org</a>
+   by Andy McKay so I decided to translate the website into english.<br />
+   </li>
+
+   <li>Two new chapters in the tutorial: <a
+   href="index.html_iungo%3d429.html">Workflow &amp; Versioning</a> and a
+   simple introduction <a href="index.html_iungo%3d431.html">how to
+   customize the iungo-Desktop.</a><br />
+   </li>
+
+   <li>I'm going to give an introduction to iungo at the annual <a
+   href="http://www.dzug.org/tagungen/200509_Koethen/conference_programme">DZUG-Meeting</a>
+   in September. I'm going to talk about some "Best Practices" regarding the
+   Through-The-Web-Development with Zope2.<br />
+   </li>
+
+   <li><a
+   href="http://www.dzug.org/mailinglisten/zope/archive/2005/2005-08/1123094184531">
+   Announced iungo at dzug.org</a>. iungo is offically supported from now
+   on.</li>
+  </ul></p>
+ 
+   
+ 
+
+   </td>
+</tr>
+</table>
+  </td>
+  <td valign="top" width="25%">
+   <table cellspacing="4" cellpadding="4" width="100%">
+<tr>
+ <td>
+  <div class="quickSearchBox">
+   <form action="http://www.iungo.org/news.html" method="POST">
+ 
+ <p><input class="search" type="text" name="iungoSearch" value="" /></p>
+ <p><input type="submit" value="Search" />
+ <input type="submit" name="resetIungoSearch" value="Reset" /></p>
+
+ 
+</form>
+  </div>
+   
+
+ 
+      
+      
+ 
+ 
+ <a class="navigationLink" href="development/index.html_iungo%3dcontent%26uid%3d1352050305277.html">
+     <b>iungo.org</b>
+   </a>
+
+
+
+   <ul style="margin: 0px; list-style-type: none; margin-left: 0px;">
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="news.html">
+     <span class="highlight">News</span>
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="features.html">
+     Features
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+      <a href="screenshots_openNode%3dscreenshots.html"><img src="iungo/images/plus.gif" border="0" alt="+" /></a>
+   
+ <a class="navigationLink" href="screenshots.html">
+     Screenshots
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="tutorial/index.html_iungo%3ddownload.html">
+     Download &amp; Installation
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+      <a href="tutorial_openNode%3dtutorial.html"><img src="iungo/images/plus.gif" border="0" alt="+" /></a>
+   
+ <a class="navigationLink" href="index.html_iungo%3dtutorial.html">
+     Tutorial
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="faq.html">
+     FAQ
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="development/index.html_iungo%3dlicense.html">
+     License
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+   <img src="iungo/images/empty.gif" border="0" alt="#" />
+ 
+ <a class="navigationLink" href="credits.html">
+     Credits
+   </a>
+
+ 
+ </li>
+ 
+ 
+
+ 
+  <li style="margin: 0px;">
+
+      <a href="development_openNode%3ddevelopment.html"><img src="iungo/images/plus.gif" border="0" alt="+" /></a>
+   
+ <a class="navigationLink" href="development.html">
+     Contact &amp; Development
+   </a>
+
+ 
+ </li>
+ 
+   </ul>
+ 
+
+ </td>
+</tr>
+</table>
+  </td>
+ </tr>
+</table>
+<br />
+<div align="center">
+ <a href="development/index.html_iungo%3dcontent%26uid%3d1352050305277.html"><small>iungo is Copyright &copy; 2007 by Maik Jablonski</small></a>
+</div>
+</body>
+
+<!-- Mirrored from www.iungo.org/news.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 24 Dec 2017 15:20:03 GMT -->
+</html>
